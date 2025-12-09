@@ -1,0 +1,364 @@
+/* ===========================
+   GLOBAL VARIABLES & RESET
+   =========================== */
+:root {
+    --primary-color: #167395;
+    --secondary-color: #0d4f6b;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --info-color: #17a2b8;
+    --bg-light: #f8f9fc;
+    --text-dark: #2c3e50;
+    --text-light: #fff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Verdana, sans-serif;
+    background: var(--bg-light);
+}
+
+/* ===========================
+   ALERTS
+   =========================== */
+.alert-success {
+    background: var(--success-color);
+    color: var(--text-light);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    font-weight: 600;
+    margin: 20px 0;
+}
+
+.alert-danger {
+    background: var(--danger-color);
+    color: var(--text-light);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    font-weight: 600;
+    margin: 20px 0;
+}
+
+/* ===========================
+   BUTTONS GLOBAL
+   =========================== */
+.btn-action {
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    margin: 5px;
+    text-decoration: none;
+    display: inline-block;
+    color: var(--text-light);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+}
+.btn-primary:hover {
+    background: var(--secondary-color);
+}
+
+.btn-secondary {
+    background: #6c757d;
+}
+
+.btn-edit {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+.btn-delete {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+}
+
+/* ===========================
+   MATRIX STYLE (Prefix: .matrix-)
+   =========================== */
+.matrix-container {
+    margin: 20px 0;
+}
+
+.matrix-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    border: 1px solid #dee2e6;
+}
+
+.matrix-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: var(--text-light);
+    padding: 10px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.3rem;
+}
+
+.matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.matrix-table th,
+.matrix-table td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #dee2e6;
+    font-size: 0.95rem;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.matrix-table th {
+    background: var(--secondary-color);
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.matrix-table td:first-child {
+    font-weight: 600;
+    background: var(--secondary-color);
+    color: var(--text-light);
+}
+
+.matrix-table tbody tr:nth-child(odd) {
+    background-color: #f8f9fa;
+}
+
+.matrix-table tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+.matrix-table tbody tr:hover {
+    background-color: #e3f2fd;
+    transition: all 0.3s ease;
+}
+
+.matrix-table input {
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    width: 100%;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.matrix-table input:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 10px rgba(22,115,149,0.2);
+    transform: scale(1.03);
+}
+
+.diagonal-cell {
+    background: #fff3cd;
+    font-weight: 700;
+    color: #856404;
+    font-size: 1.1rem;
+}
+
+.btn-calculate {
+    background: var(--primary-color);
+    color: var(--text-light);
+    padding: 12px 30px;
+    border-radius: 25px;
+    border: none;
+    font-weight: 600;
+    font-size: 1.2rem;
+    display: block;
+    margin: 30px auto 0 auto;
+    transition: all 0.3s ease;
+}
+.btn-calculate:hover {
+    background: var(--secondary-color);
+}
+
+/* ===========================
+   SPK STYLE (Prefix: .spk-)
+   =========================== */
+.spk-container {
+    margin-top: 20px;
+}
+
+.spk-card {
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.spk-card-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #0d4f66 100%);
+    color: var(--text-light);
+    padding: 20px 25px;
+    text-align: center;
+}
+
+.spk-card-header h3 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.spk-card-header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-top: 5px;
+}
+
+.spk-card-body {
+    padding: 25px;
+}
+
+.spk-description {
+    background: linear-gradient(135deg, #e8f4f8 0%, #d4eef5 100%);
+    border-left: 4px solid var(--primary-color);
+    padding: 15px 20px;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+}
+
+.spk-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.spk-table thead th {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #1a8ab0 100%);
+    color: var(--text-light);
+    padding: 12px 10px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none;
+}
+
+.spk-table tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.spk-table tbody tr:hover {
+    background-color: #e3f2fd;
+    transform: scale(1.01);
+    transition: all 0.3s ease;
+}
+
+.spk-table tbody td {
+    padding: 12px 10px;
+    text-align: center;
+    border-bottom: 1px solid #e9ecef;
+    color: var(--text-dark);
+    vertical-align: middle;
+}
+
+.spk-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.no-cell {
+    font-weight: 700;
+    color: var(--primary-color);
+    width: 50px;
+}
+
+.alt-cell {
+    font-weight: 500;
+    text-align: left !important;
+    padding-left: 10px !important;
+}
+
+.spk-btn {
+    background: linear-gradient(135deg, var(--info-color) 0%, #138496 100%);
+    color: var(--text-light);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+/* ===========================
+   RESULT STYLE (Prefix: .result-)
+   =========================== */
+.result-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.section-header {
+    background: var(--primary-color);
+    color: var(--text-light);
+    padding: 10px 10px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.result-table th, .result-table td {
+    padding: 5px;
+    text-align: center;
+    border: 1px solid #dee2e6;
+}
+
+.result-table th {
+    background: var(--secondary-color);
+    color: var(--text-light);
+}
+
+.highlight-cell {
+    background: #fff3cd;
+    font-weight: 700;
+}
+
+.total-row {
+    background: var(--primary-color);
+    color: var(--text-light);
+    font-weight: 700;
+}
+
+.consistency-box {
+    background: #e3f2fd;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    border: 2px solid var(--primary-color);
+}
+
